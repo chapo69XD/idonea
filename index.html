@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Ayde ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #f8cdda, #1d2b64);
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      max-width: 400px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 5px 15px rgba(255,77,109,0.5);
+    }
+
+    .yes:hover {
+      background: #ff1e50;
+    }
+
+    .no {
+      background: #fff;
+      color: #333;
+      box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+    }
+
+    .no:hover {
+      background: #ddd;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      min-height: 40px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Corazones animados */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff4d6d;
+      animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(1); opacity: 1;}
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Querida Ayde 💖</h1>
+    <h2></h2>
+    <p>Desde que te conocí, Dios me mostró que eres alguien muy especial.  
+    Hoy quiero preguntarte algo con todo mi corazón...</p>
+    <h2>¿Quieres caminar conmigo en una relación guiada por Dios? ✨</h2>
+    
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Sí 💕</button>
+      <button class="no" onclick="sayNo()">No 😢</button>
+    </div>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    let noCount = 0;
+    const messages = [
+      "¿Segura Ayde? 🥺",
+      "Piensa en lo bonito que sería caminar juntos con Dios 💫",
+      "Podemos crecer en fe y amor 🙏",
+      "Seríamos un equipo guiado por Su propósito ✨",
+      "Anda di que SÍ 💖",
+      "Prometo orar contigo siempre ✝️",
+      "Quiero construir contigo algo eterno 💍",
+      "Dios nos unió por una razón 🌹",
+      "No te rindas al amor verdadero ❤️",
+      "Imagina nuestras oraciones juntos, sería hermoso 🙌",
+      "En ti encontré una bendición 💎"
+    ];
+
+    function sayNo() {
+      const msg = document.getElementById("message");
+      msg.textContent = messages[noCount % messages.length];
+      noCount++;
+
+      // Cada vez que dice No, el botón Sí se hace más grande
+      const yesBtn = document.querySelector(".yes");
+      let currentSize = parseInt(window.getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = (currentSize + 5) + "px";
+      yesBtn.style.padding = "15px 30px";
+    }
+
+    function sayYes() {
+      const verses = [
+        '"El amor todo lo sufre, todo lo cree, todo lo espera, todo lo soporta." (1 Corintios 13:7)',
+      ];
+
+      const randomVerse = verses[Math.floor(Math.random() * verses.length)];
+
+      document.body.innerHTML = `
+        <div class="container">
+          <h1>¡Gracias Ayde! 💖</h1>
+          <p>Estoy muy feliz de que quieras caminar conmigo en esta relación con propósito.  
+          Dios será el centro de todo lo que hagamos 🙌</p>
+          <h2>${randomVerse}</h2>
+        </div>
+      `;
+
+      // Lluvia de corazones
+      for (let i = 0; i < 50; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+      }
+    }
+  </script>
+</body>
+</html>
+
